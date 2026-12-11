@@ -1,0 +1,13 @@
+<svg role="img" aria-label="Costa Rica Expat Life" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<defs><clipPath id="c"><circle cx="50" cy="50" r="36"/></clipPath></defs>
+<circle cx="50" cy="50" r="49" fill="#F7F3EA" stroke="#1F3A68" stroke-width="3"/>
+<circle cx="50" cy="50" r="42" fill="none" stroke="#C8323A" stroke-width="2" stroke-dasharray="3 2.2"/>
+<g clip-path="url(#c)">
+<rect x="0" y="0" width="100" height="100" fill="#1F3A68"/>
+<rect x="0" y="26" width="100" height="48" fill="#FFFFFF"/>
+<rect x="0" y="36" width="100" height="28" fill="#C8323A"/>
+<path d="M30 64 L46 40 L50 44 L54 39 L72 64Z" fill="#1F3A68" opacity=".9"/>
+<circle cx="64" cy="42" r="5" fill="#F6D37A"/>
+</g>
+<circle cx="50" cy="50" r="36" fill="none" stroke="#1F3A68" stroke-width="2.5"/>
+</svg>
