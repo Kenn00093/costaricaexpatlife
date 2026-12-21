@@ -1,4 +1,5 @@
 """Costa Rica Expat Life: Money (6) and Healthcare (3)."""
+from insurance import insurance_table
 from helpers import *  # noqa: F401,F403
 from content1 import pg
 
@@ -202,7 +203,12 @@ pg("/healthcare/private-health-insurance/", HC, "Private Health Insurance in Cos
 <li>Check which private hospitals are in-network near where you'll live.</li>
 <li>For the digital nomad stay, you need insurance for your whole stay.</li>
 </ul>
-""" + health_box(),
+
+<h2 id="compare">International and travel options compared</h2>
+<p>The first two suit scouting trips and your first months. The last two are for living in Costa Rica.</p>
+""" + insurance_table("moving to Costa Rica") + """
+<p>Read the exclusions for pre-existing conditions carefully before you buy.</p>
+""",
 [SRC_RT_HEALTH, ("Instituto Nacional de Seguros (INS)", "https://www.grupoins.com/"), ("Ecija: Caja vs private insurance (July 2026)", "https://www.ecija.com/en/news-and-insights/caja-vs-private-insurance-healthcare-options-for-expats/")],
 ["/healthcare/the-caja/", "/healthcare/hospitals/", "/residency/digital-nomad-visa/"],
 [("Do I need private health insurance in Costa Rica?", "It's not required for residents, who must join the Caja, but many expats add it for faster specialist care and private hospitals."),
