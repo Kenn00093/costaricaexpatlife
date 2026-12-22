@@ -5,7 +5,7 @@ tracking.py adds sid=<site code>-<page> to every CJ link at build time.
 """
 import urllib.parse as _up
 
-CJ_PID = "101955739"      # this site's CJ promotional property ID
+CJ_PID = "101967390"      # this site's CJ promotional property ID
 CJ_AID = "17293137"     # Booking.com LATAM evergreen deep link
 _AFF = 'rel="sponsored nofollow noopener" target="_blank"'
 

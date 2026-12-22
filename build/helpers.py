@@ -8,7 +8,7 @@ SAFETYWING = "https://safetywing.com/nomad-insurance?referenceID=26645558&amp;ut
 GENKI = "https://genki.world/products/native?with=panamaexpatlife"
 PREPLY = "https://preply.sjv.io/c/8337838/1987575/24422"
 ITALKI = "https://www.italki.com/affshare?ref=af34599678"
-ROCKET = "https://www.jdoqocy.com/click-101955739-12142566"  # Rocket Spanish (CJ, approved 15 Dec 2026)
+ROCKET = "https://www.jdoqocy.com/click-101967390-12142566"  # Rocket Spanish (CJ, approved 15 Dec 2026)
 MAILBOX = "https://travelingmailbox.com/?ref=3957"
 
 
