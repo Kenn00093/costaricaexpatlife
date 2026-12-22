@@ -1,5 +1,5 @@
 """All pages for Costa Rica Expat Life. build.py imports PAGES, CHECKLIST and GUIDE_HOOKS from here."""
-from helpers import AFF, ITALKI, PREPLY, MAILBOX, WISE
+from helpers import AFF, ITALKI, PREPLY, ROCKET, MAILBOX, WISE
 from content1 import PAGES1
 from content2 import PAGES2
 from content3 import PAGES3
@@ -21,7 +21,7 @@ CHECKLIST = [
 ("12 months before", [
   "Make a scouting trip of two to three weeks, ideally in the rainy season.",
   "Shortlist one or two regions.",
-  f'Start Spanish lessons, even an hour a week, for example with an online tutor on <a href="{ITALKI}" {AFF}>italki</a> or <a href="{PREPLY}" {AFF}>Preply</a>.',
+  f'Start Spanish lessons, even an hour a week, for example with an online tutor on <a href="{ITALKI}" {AFF}>italki</a> or <a href="{PREPLY}" {AFF}>Preply</a>, or a self-study course such as <a href="{ROCKET}" {AFF}>Rocket Spanish</a>.',
   "Work out which residency route you qualify for: pensionado, rentista or inversionista.",
 ]),
 ("9 months before", [
