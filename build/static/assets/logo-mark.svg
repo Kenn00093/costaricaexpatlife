@@ -1,13 +1,6 @@
-<svg role="img" aria-label="Costa Rica Expat Life" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<defs><clipPath id="c"><circle cx="50" cy="50" r="36"/></clipPath></defs>
-<circle cx="50" cy="50" r="49" fill="#F7F3EA" stroke="#1F3A68" stroke-width="3"/>
-<circle cx="50" cy="50" r="42" fill="none" stroke="#C8323A" stroke-width="2" stroke-dasharray="3 2.2"/>
-<g clip-path="url(#c)">
-<rect x="0" y="0" width="100" height="100" fill="#1F3A68"/>
-<rect x="0" y="26" width="100" height="48" fill="#FFFFFF"/>
-<rect x="0" y="36" width="100" height="28" fill="#C8323A"/>
-<path d="M30 64 L46 40 L50 44 L54 39 L72 64Z" fill="#1F3A68" opacity=".9"/>
-<circle cx="64" cy="42" r="5" fill="#F6D37A"/>
-</g>
-<circle cx="50" cy="50" r="36" fill="none" stroke="#1F3A68" stroke-width="2.5"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 469.6 512.0" width="470" height="512" role="img" aria-label="Costa Rica Expat Life"><g transform="translate(-633.35 -345.77) scale(1.6623)"><path fill="#1F3A68" d="M401 209C478 208 567 292 592 399C560 371 500 377 450 371C424 367 415 350 414 325C413 298 382 272 382 236C381 218 388 209 401 209Z"/>
+<path fill="#2F6F9F" d="M462 251.500C512 252 578 336 590.500 395C562 367 508 369 476 344C452 324 443 300 443 276C443 260 449 252 462 251.500Z"/>
+<path fill="#1F3A68" d="M588 401C546 375 480 374 449 392C428 405 429 430 434 455C440 484 433 496 428 506C424 513 430 517 437 513C458 500 500 513 526 486C549 460 556 428 588 401Z"/>
+<path fill="#2F6F9F" d="M586 402C550 383 502 383 476 393C455 402 455 424 466 441C479 461 503 467 520 458C545 444 556 420 586 402Z"/>
+<circle cx="611" cy="367" r="10.500" fill="#1F3A68"/>
+<path fill="#1F3A68" d="M601 368L612 372C615 402 598 431 575 462Q570 466 568 460C577 430 588 412 591 398Q595 382 601 368Z"/><g fill="none" stroke="#1F3A68" stroke-width="3.600" stroke-linecap="round"><path d="M608.500 353C609 326 618 298 633 280"/><path d="M618 353C628 326 640 306 658 290"/></g><circle cx="633" cy="279.500" r="5" fill="#1F3A68"/><circle cx="658" cy="289.500" r="5" fill="#1F3A68"/><circle cx="417" cy="259" r="11.5" fill="#C8323A"/><circle cx="417" cy="259" r="4" fill="#1F3A68"/><circle cx="425" cy="293" r="11.5" fill="#F2A93B"/><circle cx="425" cy="293" r="4" fill="#1F3A68"/><circle cx="456" cy="459" r="9.5" fill="#C8323A"/><circle cx="456" cy="459" r="3.4" fill="#1F3A68"/><circle cx="474" cy="482" r="9.5" fill="#F2A93B"/><circle cx="474" cy="482" r="3.4" fill="#1F3A68"/></g></svg>
