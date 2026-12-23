@@ -201,8 +201,9 @@ tbody th { font-weight: 600; color: var(--ink); }
 .photo-credit a { color: inherit; }
 :root { --accent-btn: #c8323a; }
 
-.hub-photo { min-height: 300px; }
+.hub-photo { min-height: 400px; }
 .hub-photo .hero-inner { padding: 90px 0 34px; }
+.hub-photo::after { background: linear-gradient(180deg, rgba(8,20,22,0) 35%, rgba(8,20,22,0.72) 100%); }
 .hub-photo h1 { font-size: clamp(2rem, 4vw + 0.5rem, 3.2rem); margin-bottom: 0.1em; }
 .hub-body { padding-top: 28px; }
 
@@ -216,7 +217,7 @@ tbody th { font-weight: 600; color: var(--ink); }
 .band .all a { display: inline-block; padding: 9px 18px; border-radius: 999px; background: var(--c); color: #fff; font-weight: 600; text-decoration: none; }
 .band .all a:hover { filter: brightness(1.12); }
 
-.cards { gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.cards { gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
 .card-link { padding: 0 0 18px; overflow: hidden; border: 1px solid var(--line); border-top: 4px solid var(--c); }
 .card-link > span { padding-inline: 18px; }
 .card-link > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--ct); margin-bottom: 8px; }
