@@ -6,7 +6,7 @@ SITE_TAGLINE = "Practical, up-to-date guidance for moving to and living in Costa
 LANG = "en-CA"
 
 # While False, every page is noindex. Flip to True once Ken approves the design.
-SITE_LIVE = False
+SITE_LIVE = True
 
 # Kit (kit.com) form ID for the free checklist sign-up. Empty = page shows "sign-up opens soon".
 KIT_FORM_ID = ""
