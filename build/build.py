@@ -42,7 +42,7 @@ import hashlib, urllib.parse
 LIC_URL = {"CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/", "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
     "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "CC0": "https://creativecommons.org/publicdomain/zero/1.0/"}
+    "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 2.5 ca": "https://creativecommons.org/licenses/by-sa/2.5/ca/", "CC0": "https://creativecommons.org/publicdomain/zero/1.0/"}
 
 
 def commons_thumb(title, width=1280):
@@ -58,7 +58,7 @@ for _line in open(os.path.join(os.path.dirname(__file__), "images.tsv"), encodin
     _p = _line.rstrip("\n").split("\t")
     if len(_p) == 7:
         IMAGES[_p[0]] = {"title": _p[1], "license": _p[2], "artist": _p[3], "w": int(_p[4]), "h": int(_p[5]), "alt": _p[6],
-                         "src": commons_thumb(_p[1]), "page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(_p[1].replace(" ", "_"))}
+                         "src": commons_thumb(_p[1], int(_p[4])), "card": commons_thumb(_p[1], 500), "big": commons_thumb(_p[1], 1920 if int(_p[4]) == 1280 else 960), "page": "https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(_p[1].replace(" ", "_"))}
 
 
 def figure_html(img):
@@ -67,6 +67,39 @@ def figure_html(img):
     return (f'<figure class="hero-img"><img src="{img["src"]}" width="{img["w"]}" height="{img["h"]}" alt="{html.escape(img["alt"])}" '
             f'fetchpriority="high" decoding="async">'
             f'<figcaption>Photo: <a href="{img["page"]}" rel="noopener" target="_blank">{html.escape(img["artist"])}</a>, {lic_html}, via Wikimedia Commons</figcaption></figure>')
+
+
+def sec_of(path):
+    return path.strip("/").split("/")[0]
+
+
+def card_img(path):
+    i = IMAGES.get(path)
+    return (f'<img src="{i["card"]}" width="500" height="{round(500 * i["h"] / i["w"])}" alt="" loading="lazy" decoding="async">') if i else ""
+
+
+def photo_hero(path, kicker, h1, lead="", extra="", cls=""):
+    i = IMAGES[path]
+    lic = f'<a href="{LIC_URL[i["license"]]}" rel="license noopener" target="_blank">{i["license"]}</a>' if i["license"] in LIC_URL else i["license"]
+    lead_html = f'<p class="lead">{lead}</p>' if lead else ""
+    return f"""
+<section class="hero hero-photo {cls}">
+  <img src="{i["src"]}" srcset="{i["src"]} 1280w, {i["big"]} 1920w" sizes="100vw" width="{i["w"]}" height="{i["h"]}" alt="{html.escape(i["alt"])}" fetchpriority="high" decoding="async">
+  <div class="wrap hero-inner">
+    <p class="kicker">{kicker}</p>
+    <h1>{h1}</h1>
+    {lead_html}{extra}
+  </div>
+  <p class="photo-credit">Photo: <a href="{i["page"]}" rel="noopener" target="_blank">{html.escape(i["artist"])}</a>, {lic}</p>
+</section>"""
+
+
+def credits_html():
+    items = "".join(
+        f'<li><a href="{i["page"]}" rel="noopener" target="_blank">{html.escape(i["title"].rsplit(".", 1)[0])}</a> by {html.escape(i["artist"])}, '
+        + (f'<a href="{LIC_URL[i["license"]]}" rel="license noopener" target="_blank">{i["license"]}</a>' if i["license"] in LIC_URL else i["license"]) + "</li>"
+        for i in {v["title"]: v for v in IMAGES.values()}.values())
+    return f"<p>Every photo on this site is a freely licensed image from Wikimedia Commons. Photos are shown resized and may be cropped to fit. Thank you to the photographers.</p><ul class=\"credits\">{items}</ul>"
 
 
 def ld(obj):
@@ -120,7 +153,7 @@ def layout(*, path, title, description, body, current="", schema=None, og_type="
 <link rel="stylesheet" href="/style.css?v={CSS_VERSION}">
 {schema_html}
 </head>
-<body>
+<body data-sec="{sec_of(path)}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -134,6 +167,7 @@ def layout(*, path, title, description, body, current="", schema=None, og_type="
     </nav>
   </div>
 </header>
+<div class="stripe" aria-hidden="true"></div>
 <main id="main">
 {body}
 </main>
@@ -159,6 +193,7 @@ def layout(*, path, title, description, body, current="", schema=None, og_type="
         <li><a href="/about/">About us</a></li>
         <li><a href="/about/#disclosure">Disclosure</a></li>
         <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/photo-credits/">Photo credits</a></li>
       </ul>
     </div>
   </div>
@@ -195,7 +230,7 @@ def article_page(p):
     faq_html = "".join(f'<div class="faq-item"><h3>{q}</h3><p>{a}</p></div>' for q, a in p["faq"])
     sources = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a></li>' for n, u in p["sources"])
     related = "".join(
-        f'<li><a class="card-link" href="{r}"><span class="card-kicker">{PAGE_BY_PATH[r]["kicker"]}</span>'
+        f'<li><a class="card-link" data-sec="{sec_of(r)}" href="{r}">{card_img(r)}<span class="card-kicker">{PAGE_BY_PATH[r]["kicker"]}</span>'
         f'<span class="card-title">{PAGE_BY_PATH[r]["h1"]}</span></a></li>'
         for r in p["related"] if r in PAGE_BY_PATH)
     trail = crumbs_for(p)
@@ -261,20 +296,13 @@ def home_page():
     for seg, (label, hub) in SECTIONS.items():
         items = [p for p in PAGES if p["path"].startswith(hub)]
         cards = "".join(
-            f'<li><a class="card-link" href="{p["path"]}"><span class="card-kicker">{p["kicker"]}</span>'
+            f'<li><a class="card-link" data-sec="{sec_of(p["path"])}" href="{p["path"]}">{card_img(p["path"])}<span class="card-kicker">{p["kicker"]}</span>'
             f'<span class="card-title">{p["h1"]}</span><span class="card-text">{p["description"]}</span></a></li>'
             for p in items[:6])
-        groups.append(f'<section class="wrap" style="margin-top:44px" aria-labelledby="g-{seg}"><h2 id="g-{seg}">{label}</h2>'
-                      f'<ul class="cards">{cards}</ul><p><a href="{hub}">All {label.lower()} guides &rarr;</a></p></section>')
+        groups.append(f'<section class="band" data-sec="{seg}" aria-labelledby="g-{seg}"><div class="wrap"><h2 id="g-{seg}">{label}</h2>'
+                      f'<ul class="cards">{cards}</ul><p class="all"><a href="{hub}">All {label.lower()} guides &rarr;</a></p></div></section>')
     body = f"""
-<section class="hero">
-  <div class="wrap hero-inner">
-    <p class="kicker">Moving to Costa Rica</p>
-    <h1>Move to Costa Rica with your eyes open</h1>
-    <p class="lead">Residency routes and their real thresholds, the Caja and private health cover, what life actually costs now that the colón is strong, where expats live, and how to ship, rent and buy. Every rule and fee is checked against official sources and dated.</p>
-    <p class="hero-actions"><a class="btn" href="/getting-started/start-here/">Start here</a> <a class="btn btn-ghost" href="/free-checklist/">Free move checklist</a></p>
-  </div>
-</section>
+{photo_hero("/", 'Moving to Costa Rica', 'Move to Costa Rica with your eyes open', 'Residency routes and their real thresholds, the Caja and private health cover, what life actually costs now that the colón is strong, where expats live, and how to ship, rent and buy. Every rule and fee is checked against official sources and dated.', '<p class="hero-actions"><a class="btn" href="/getting-started/start-here/">Start here</a> <a class="btn btn-ghost" href="/free-checklist/">Free move checklist</a></p>')}
 <section class="wrap answer" aria-labelledby="quick-title">
   <h2 id="quick-title">Moving to Costa Rica in one paragraph</h2>
   <p>Most North Americans who move to Costa Rica use one of three temporary residency routes: pensionado (a lifetime pension of at least US$1,000 a month), rentista (US$2,500 a month for two years, or a US$60,000 deposit) or inversionista (an investment of at least US$150,000). Temporary residency is granted for up to two years at a time, and after three years you can apply for permanent residency. Every resident must join the Caja, the public health system. Costa Rica taxes only Costa Rican-source income, but it has become one of Latin America's most expensive places to live in dollar terms.</p>
@@ -442,7 +470,7 @@ HUBS = {
 def hub_page(path, h1, title, description, intro, segs):
     items = [p for p in PAGES if p["path"].strip("/").split("/")[0] in segs and p["path"] != path]
     cards = "".join(
-        f'<li><a class="card-link" href="{p["path"]}"><span class="card-kicker">{p["kicker"]}</span>'
+        f'<li><a class="card-link" data-sec="{sec_of(p["path"])}" href="{p["path"]}">{card_img(p["path"])}<span class="card-kicker">{p["kicker"]}</span>'
         f'<span class="card-title">{p["h1"]}</span><span class="card-text">{p["description"]}</span></a></li>'
         for p in items)
     inner = intro + (f'<ul class="cards">{cards}</ul>' if cards else "")
@@ -450,11 +478,11 @@ def hub_page(path, h1, title, description, intro, segs):
         inner += '<div style="margin-top:1.75rem">' + STAY[path] + '</div><p class="small">Some links on this page are affiliate links.</p>'
     body = f"""
 <article class="article">
-  <div class="wrap article-head"><p class="kicker">Guides</p><h1>{h1}</h1></div>
+  {photo_hero(path, "Guides", h1, cls="hub-photo")}
   <div class="wrap hub-body">{inner}</div>
 </article>"""
     schema = [breadcrumb([("Home", "/"), (h1, path)])]
-    return layout(path=path, title=title, description=description, body=body, schema=schema)
+    return layout(path=path, title=title, description=description, body=body, schema=schema, og_image=IMAGES[path]["src"])
 
 
 ABOUT = """
@@ -477,6 +505,8 @@ PRIVACY = """
 <p>We use Cloudflare Web Analytics to count page views and see which guides are read. It does not use cookies and does not track you across other sites.</p>
 <h2 id="logs">Server logs</h2>
 <p>Our hosting provider, Cloudflare, may keep standard technical logs (such as IP addresses) for security and performance.</p>
+<h2 id="photos">Photos</h2>
+<p>Photos on our guides are freely licensed images from Wikimedia Commons, credited under each photo and on our <a href="/photo-credits/">photo credits page</a>. They load from Wikimedia's servers, which may log standard technical data such as your IP address under the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" rel="noopener" target="_blank">Wikimedia privacy policy</a>.</p>
 <h2 id="links">Links to other sites</h2>
 <p>Booking partners and other external sites have their own privacy policies.</p>
 """
@@ -537,6 +567,8 @@ def main():
           "About", f"About {SITE_NAME}", ABOUT)); paths.append("/about/")
     write("privacy/index.html", simple_page("/privacy/", f"Privacy Policy | {SITE_NAME}",
           "How Costa Rica Expat Life handles your information: no cookies, email sign-ups via Kit, and cookie-free visitor statistics.", "Privacy", "Privacy policy", PRIVACY)); paths.append("/privacy/")
+    write("photo-credits/index.html", simple_page("/photo-credits/", f"Photo Credits | {SITE_NAME}",
+          f"Photographers and licences for the photos used on {SITE_NAME}.", "Photos", "Photo credits", credits_html())); paths.append("/photo-credits/")
     write("404.html", layout(path="/404.html", title=f"Page not found | {SITE_NAME}", description="Page not found.",
           body='<section class="wrap article-head notfound"><h1>We couldn\'t find that page</h1><p class="lead">It may have moved, or it\'s still being written. <a href="/">Go to the home page</a>.</p></section>',
           noindex=True))
